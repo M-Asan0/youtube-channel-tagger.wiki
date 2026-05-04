@@ -1,0 +1,211 @@
+# youtube-channel-tagger MVP仕様メモ
+
+## 1. チャンネルの識別子
+
+`@handle` やURLは変更される可能性があるため、  
+一意かつ不変のキーとして **YouTube channelId (`UCxxxx`)** を保存キーに使用する。
+
+チャンネルページでは以下から取得可能。
+
+```js
+document.querySelector('meta[itemprop="identifier"]')?.content
+// => UCxxxx
+
+document.querySelector('meta[property="og:title"]')?.content
+// => channel a
+
+document.querySelector('meta[property="og:url"]')?.content
+// => https://www.youtube.com/channel/xxxx
+```
+
+保存するチャンネル情報:
+
+```ts
+{
+  id: "UCxxxxxxxxxx",
+  title: "channel a",
+  url: "https://www.youtube.com/channel/xxxx",
+  lastSeenAt: Date.now()
+}
+```
+
+---
+
+## 2. データ構造
+
+タグIDは拡張側で `crypto.randomUUID()` により生成する。
+
+```js
+const tagId = crypto.randomUUID();
+```
+
+保存データ全体構造:
+
+```ts
+{
+  version: 1,
+
+  tags: {
+    "551e8400-e29b-41d4-a716-446655440000": {
+      id: "551e8400-e29b-41d4-a716-446655440000",
+      name: "開発",
+      color: "#3b82f6",
+      order: 1
+    }
+  },
+
+  channels: {
+    "UCxxxx": {
+      id: "UCxxxx",
+      title: "channel a",
+      url: "https://www.youtube.com/channel/UCxxxx",
+      lastSeenAt: 1710000000000
+    }
+  },
+
+  channelTags: {
+    "UCxxxx": [
+      "551e8400-e29b-41d4-a716-446655440000"
+    ]
+  },
+
+  options: {
+    theme: "system"
+  }
+}
+```
+
+---
+
+## 3. タグ仕様
+
+- タグ名重複: 不可
+- タグ色: あり
+- 並び順: `order` を持つ
+- 1チャンネルに複数タグ: OK
+- タグ削除時: `channelTags` からも対象tagIdを削除
+
+---
+
+## 4. UIを出す場所
+
+### ① 左サイドバー（閲覧UI）
+
+YouTube左サイドバーにタグ別チャンネル一覧を表示する。
+
+- 各タググループは折りたたみ可能
+- 未分類グループあり
+
+表示イメージ:
+
+```txt
+▼ 開発
+   Aチャンネル
+   Bチャンネル
+
+▼ 音楽
+   Cチャンネル
+
+▼ 未分類
+   Dチャンネル
+```
+
+---
+
+### ② チャンネルページ（タグ付けUI）
+
+今見ているチャンネルにタグ追加・編集UIを差し込む。
+
+表示イメージ:
+
+```txt
+[タグ追加]
+現在: 開発, 英語
+```
+
+---
+
+### ③ Chrome拡張popup（管理UI）
+
+拡張機能アイコン押下時の管理画面。
+
+- タグ作成
+- タグ編集
+- タグ削除
+- JSONバックアップ
+- JSON復元
+- 保存済みチャンネル検索
+
+---
+
+## 5. インポート時の挙動
+
+### export
+
+- `chrome.storage.local` の全データを書き出す
+
+### import
+
+- 読み込むJSONで全データを上書きする
+- 上書き前に現在データを自動バックアップとして保存できるようにする
+
+### merge import
+
+- 初期MVPでは未対応
+- 将来追加予定
+
+---
+
+## 6. データバージョン
+
+保存データには `version` を保持する。
+
+```ts
+{
+  version: 1,
+  tags: {...},
+  channels: {...},
+  channelTags: {...},
+  options: {...}
+}
+```
+
+将来構造変更時の migration 用。
+
+---
+
+## 7. 権限（manifest）
+
+```json
+{
+  "manifest_version": 3,
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ]
+}
+```
+
+また、YouTubeページに `content.js` / `content.css` を注入する。
+
+---
+
+## 8. MVPの範囲
+
+### 実装するもの
+
+1. YouTube左サイドバーに `Tagged subscriptions` 枠を追加
+2. 保存済みチャンネルをタグ別に表示
+3. チャンネルページでタグ付け
+4. タグなしは `未分類` に表示
+5. popupは設定・バックアップ用
+
+### 後回しにするもの
+
+- YouTube登録チャンネル一覧ページへの埋め込み
+- クラウド同期
+- YouTube API利用
+- タグの高度な検索
+- メモ機能
