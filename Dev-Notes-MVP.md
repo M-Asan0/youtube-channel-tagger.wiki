@@ -212,7 +212,7 @@ YouTube左サイドバーにタグ別チャンネル一覧を表示する。
 ---
 
 ## 8. 登録一覧ページでのデータ取得
-```
+```js
 const items = window.ytInitialData
   ?.contents
   ?.twoColumnBrowseResultsRenderer
@@ -241,7 +241,31 @@ console.log(channels.length, channels)
 
 ---
 
-## 9. MVPの範囲
+### 9. typescript
+
+typescriptで作成する
+manifest.json は直接 .ts を指定できないため、ビルド後のJSを指定する
+
+```
+  content.ts
+  popup.ts
+  manage.ts
+  storage.ts
+  types.ts
+
+public/
+  popup.html
+  manage.html
+  content.css
+
+manifest.json
+tsconfig.json
+package.json
+```
+
+---
+
+## 10. MVPの範囲
 
 ### 実装するもの
 
