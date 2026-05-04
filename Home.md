@@ -1,2 +1,5 @@
 ﻿# youtube-channel-tagger Wiki
-### [[Dev-Notes-MVP]]
+
+### Pages
+
+- [[Dev-Notes-MVP]]
