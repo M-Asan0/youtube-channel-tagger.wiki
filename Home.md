@@ -2,4 +2,4 @@
 
 ### Pages
 
-- [[Dev-Notes-MVP]]
+- [[Dev Notes MVP]]
