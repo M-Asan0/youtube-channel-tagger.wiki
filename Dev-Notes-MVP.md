@@ -18,6 +18,14 @@ document.querySelector('meta[property="og:url"]')?.content
 // => https://www.youtube.com/channel/xxxx
 ```
 
+また、登録チャンネル一覧ページ `/feed/channels` では `window.ytInitialData` から登録チャンネル全件を一括取得できる。
+
+取得項目:
+- id (`channelRenderer.channelId`)
+- title (`channelRenderer.title.simpleText`)
+- handle (`navigationEndpoint.browseEndpoint.canonicalBaseUrl`)
+- url (`https://www.youtube.com/channel/${channelId}`)
+
 保存するチャンネル情報:
 
 ```ts
@@ -125,7 +133,19 @@ YouTube左サイドバーにタグ別チャンネル一覧を表示する。
 
 ---
 
-### ③ Chrome拡張popup（管理UI）
+### ③ 登録チャンネル管理画面（一括タグ管理UI）
+
+保存済み登録チャンネルを一覧表示し、まとめてタグを追加・削除する画面。
+
+- チャンネル名検索
+- 未分類のみ表示
+- タグ絞り込み
+- チャンネルへのタグ追加/削除
+- 登録チャンネル再同期
+
+---
+
+### ④ Chrome拡張popup（管理UI）
 
 拡張機能アイコン押下時の管理画面。
 
@@ -192,15 +212,47 @@ YouTube左サイドバーにタグ別チャンネル一覧を表示する。
 
 ---
 
-## 8. MVPの範囲
+## 8. 登録一覧ページでのデータ取得
+```
+const items = window.ytInitialData
+  ?.contents
+  ?.twoColumnBrowseResultsRenderer
+  ?.tabs?.[0]
+  ?.tabRenderer
+  ?.content
+  ?.sectionListRenderer
+  ?.contents
+
+const channels = items?.flatMap(section =>
+  section?.itemSectionRenderer?.contents?.flatMap(shelf =>
+    shelf?.shelfRenderer?.content?.expandedShelfContentsRenderer?.items?.map(item => {
+      const ch = item?.channelRenderer
+      if (!ch) return null
+      return {
+        id: ch.channelId,
+        title: ch.title?.simpleText,
+        handle: ch.navigationEndpoint?.browseEndpoint?.canonicalBaseUrl,
+        url: `https://www.youtube.com/channel/${ch.channelId}`
+      }
+    }) ?? []
+  ) ?? []
+).filter(Boolean)
+
+console.log(channels.length, channels)
+```
+
+---
+
+## 9. MVPの範囲
 
 ### 実装するもの
 
 1. YouTube左サイドバーに `Tagged subscriptions` 枠を追加
-2. 保存済みチャンネルをタグ別に表示
-3. チャンネルページでタグ付け
-4. タグなしは `未分類` に表示
-5. popupは設定・バックアップ用
+2. `/feed/channels` から登録チャンネル全件を同期
+3. 登録チャンネル管理画面で一括タグ管理
+4. チャンネルページで個別タグ付け
+5. タグなしは `未分類` に表示
+6. popupはタグ管理・設定・バックアップ用
 
 ### 後回しにするもの
 
