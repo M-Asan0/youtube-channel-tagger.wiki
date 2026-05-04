@@ -23,7 +23,6 @@ document.querySelector('meta[property="og:url"]')?.content
 取得項目:
 - id (`channelRenderer.channelId`)
 - title (`channelRenderer.title.simpleText`)
-- handle (`navigationEndpoint.browseEndpoint.canonicalBaseUrl`)
 - url (`https://www.youtube.com/channel/${channelId}`)
 
 保存するチャンネル情報:
@@ -231,7 +230,6 @@ const channels = items?.flatMap(section =>
       return {
         id: ch.channelId,
         title: ch.title?.simpleText,
-        handle: ch.navigationEndpoint?.browseEndpoint?.canonicalBaseUrl,
         url: `https://www.youtube.com/channel/${ch.channelId}`
       }
     }) ?? []
