@@ -241,12 +241,13 @@ console.log(channels.length, channels)
 
 ---
 
-### 9. typescript
+## 9. typescript
 
 typescriptで作成する
 manifest.json は直接 .ts を指定できないため、ビルド後のJSを指定する
 
 ```
+src/
   content.ts
   popup.ts
   manage.ts
