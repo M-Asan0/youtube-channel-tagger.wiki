@@ -5,3 +5,23 @@
 5. タグ作成・紐づけ
 6. 左サイドバー表示
 7. チャンネルページ個別タグ付け
+
+youtube-channel-tagger/
+  src/
+    content.ts
+    popup.ts
+    manage.ts
+    storage.ts
+    types.ts
+
+  public/
+    popup.html
+    manage.html
+    content.css
+
+  dist/
+    content.js
+    popup.js
+    manage.js
+    storage.js
+    types.js
