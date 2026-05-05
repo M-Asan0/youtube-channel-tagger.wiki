@@ -6,6 +6,7 @@
 6. 左サイドバー表示
 7. チャンネルページ個別タグ付け
 
+```
 youtube-channel-tagger/
   src/
     content.ts
@@ -25,3 +26,4 @@ youtube-channel-tagger/
     manage.js
     storage.js
     types.js
+```
