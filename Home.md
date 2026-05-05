@@ -3,3 +3,4 @@
 ### Pages
 
 - [[Dev Notes MVP]]
+- [[ memo ]]
