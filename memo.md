@@ -27,3 +27,14 @@ youtube-channel-tagger/
     storage.js
     types.js
 ```
+
+```
+  # 初回（イメージビルド＋依存インストール）
+  docker compose run --build build
+
+  # 以降のビルド
+  docker compose run build
+
+  # watchモード
+  docker compose run build npm run watch
+```
