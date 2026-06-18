@@ -55,7 +55,7 @@ youtube-channel-tagger/
 ```
 
 ### import 実装
-  1. <input type="file" accept="application/json">でファイル選択
+  1. ```<input type="file" accept="application/json">```でファイル選択
   2. file.text() → JSON.parse
   3. 形のチェック（前に話したバリデーション）
   4. window.confirm("既存データを上書きします。よろしいですか？")的な確認
