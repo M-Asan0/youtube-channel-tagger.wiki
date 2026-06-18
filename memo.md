@@ -53,3 +53,10 @@ youtube-channel-tagger/
 タグの画面と紐づけの画面は何か分けるか　レ
 タグの作成部分、削除と変更はどうするか　レ
 ```
+
+### import 実装
+  1. <input type="file" accept="application/json">でファイル選択
+  2. file.text() → JSON.parse
+  3. 形のチェック（前に話したバリデーション）
+  4. window.confirm("既存データを上書きします。よろしいですか？")的な確認
+  5. OKならsaveAppData(parsed) + setAppData(parsed)
