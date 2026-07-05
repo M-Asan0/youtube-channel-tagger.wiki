@@ -34,15 +34,10 @@ youtube-channel-tagger/
 
 ```
   # 初回（イメージビルド＋依存インストール）
-  docker compose run --build build
+  docker compose run --build dev
 
   # 以降の watch モード起動（イメージ再ビルドなし）
-  docker compose run build
-
-  # 一回だけビルドしたいとき
-  docker compose run build npm run build
-
-  docker compose run build は docker-compose.yml の command: npm run watch をそのまま実行するので、watch モードがデフォルト。
+  docker compose run dev
 
   ファイルを変更するたびに dist/ へ自動ビルドさる。終了は Ctrl+C。
 
