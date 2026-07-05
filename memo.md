@@ -34,19 +34,14 @@ youtube-channel-tagger/
 
 ```
   # 初回（イメージビルド＋依存インストール）
-  docker compose run --build dev
-
+  docker compose run --build --rm dev
+  
   # 以降の watch モード起動（イメージ再ビルドなし）
-  docker compose run dev
-
-  ファイルを変更するたびに dist/ へ自動ビルドさる。終了は Ctrl+C。
-
-```
-
-```
-タグの紐づけ、タグ表示部分と選択部分は分離するかどうか　レ
-タグの画面と紐づけの画面は何か分けるか　レ
-タグの作成部分、削除と変更はどうするか　レ
+  docker compose run --rm dev
+  .ts/.tsx を変更するたびに dist/ へ自動ビルドされる。
+  public/ 配下の静的ファイルや manifest.json は起動時に1回だけコピーされるため、
+  変更した場合はコンテナを起動し直す必要がある。
+  終了は Ctrl+C。
 ```
 
 ### import 実装
